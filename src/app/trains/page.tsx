@@ -26,8 +26,8 @@ export default async function TrainsPage({
   const trains = searchTrains({ from, to, date, travelClass });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f6f3]">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[#eef2f8]">
+      <Navbar variant="dark" />
       <main className="flex-1">
         <TrainsResultsClient
           initialTrains={trains}

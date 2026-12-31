@@ -9,9 +9,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "RailVista 3D — Immersive Indian Railway Booking",
+  title: "Railway 3D — Experience. Explore. Book.",
   description:
-    "Explore authentic 3D Indian trains, walk inside realistic coaches, inspect your window view, and reserve exact seats and berths.",
+    "India's first immersive 3D train booking experience. Explore authentic Indian trains, inspect your seat in first-person view, and book with confidence.",
   icons: {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="min-h-screen bg-[#f6f6f3] text-[#141413] antialiased">
+      <body className="min-h-screen bg-[#f2f5fa] text-[#0d192b] antialiased">
         {children}
       </body>
     </html>

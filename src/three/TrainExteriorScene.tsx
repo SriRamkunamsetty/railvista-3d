@@ -143,7 +143,7 @@ function ProceduralLhbCoach({
           />
         </mesh>
       )}
-      <Html position={[0, 5.15, 0]} center distanceFactor={34}>
+      <Html position={[0, 5.15, 0]} center distanceFactor={34} zIndexRange={[10, 0]}>
         <button
           type="button"
           onClick={onSelect}
@@ -237,7 +237,7 @@ function BlenderCarWrapper({
               />
             </mesh>
           )}
-          <Html position={[0, 5.25, 0]} center distanceFactor={34}>
+          <Html position={[0, 5.25, 0]} center distanceFactor={34} zIndexRange={[10, 0]}>
             <button
               type="button"
               onClick={onSelect}
@@ -290,10 +290,10 @@ export function StationEnvironment({ length = 220 }: { length?: number }) {
       rot: number;
       tint: number;
     }> = [];
-    for (let i = 0; i < 180; i++) {
-      const side = i % 2 === 0 ? 1 : -1;
-      const x = -115 + ((i * 17) % 230);
-      const z = side === 1 ? 14 + ((i * 29) % 48) : -18 - ((i * 23) % 48);
+    for (let i = 0; i < 160; i++) {
+      const x = -115 + ((i * 19) % 230);
+      // Place all station trees cleanly behind the far platform edge so camera never clips foliage
+      const z = -22 - ((i * 23) % 44);
       list.push({
         x,
         y: -0.25,

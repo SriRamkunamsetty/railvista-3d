@@ -77,11 +77,11 @@ function CameraRig({
         goalPos.current.set(coachX + 14, 5.4, 15.5);
         goalTarget.current.set(coachX, 2.2, 0);
       } else {
-        // Sweeping architectural 3/4 view showing aerodynamic nose & full consist
+        // Sweeping architectural 3/4 view framing the aerodynamic nose left of the spec card
         const totalCars = train.coaches.length + (train.locoModelUrl ? 1 : 0);
         const frontX = ((totalCars - 1) * 23.6) / 2;
-        goalPos.current.set(frontX + 18, 9.5, 29);
-        goalTarget.current.set(frontX * 0.25, 2.0, 0);
+        goalPos.current.set(frontX + 26, 8.5, 34);
+        goalTarget.current.set(frontX * 0.45 + 6, 2.0, 0);
       }
       return;
     }

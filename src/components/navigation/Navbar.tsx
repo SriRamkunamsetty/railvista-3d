@@ -3,12 +3,16 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HelpCircle, Shield, Ticket, User } from "lucide-react";
+import { ChevronDown, Shield, User } from "lucide-react";
 import { OnboardingTour } from "./OnboardingTour";
 import { cn } from "@/lib/utils";
 import type { SessionUser } from "@/types/railway";
 
-export function Navbar() {
+interface NavbarProps {
+  variant?: "hero" | "dark";
+}
+
+export function Navbar({ variant = "dark" }: NavbarProps) {
   const pathname = usePathname();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
@@ -20,37 +24,49 @@ export function Navbar() {
       .catch(() => null);
   }, [pathname]);
 
+  const isHero = variant === "hero";
+
   const navLinks = [
-    { href: "/", label: "Discover" },
-    { href: "/trains", label: "Trains" },
-    { href: "/explore/22436", label: "3D Explorer" },
-    { href: "/dashboard", label: "My Trips" },
+    { href: "/", label: "Home" },
+    { href: "/trains", label: "Trains", hasDropdown: true },
+    { href: "/explore/22436", label: "Explore 3D" },
+    { href: "/dashboard", label: "My Bookings" },
+    { href: "/admin", label: "Dashboard" },
   ];
 
   return (
     <>
-      <div className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-        <header className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full border border-[#e3e2dc]/95 bg-white/88 px-2.5 shadow-[0_8px_28px_rgba(20,24,28,0.08)] backdrop-blur-md">
-          {/* Left: Generated Brand Logo + Wordmark */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 pl-1.5 pr-2 group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.jpg"
-              alt="RailVista 3D"
-              className="h-9 w-9 rounded-full border border-[#e3e2dc] object-cover transition-transform group-hover:scale-105"
-            />
-            <div className="flex flex-col leading-none">
-              <span className="text-[14px] font-semibold tracking-tight text-[#141413]">
-                RailVista <span className="text-[#14365d]">3D</span>
+      <header
+        className={cn(
+          "z-40 w-full transition-colors",
+          isHero
+            ? "absolute left-0 right-0 top-0 bg-gradient-to-b from-[#07111e]/75 via-[#07111e]/30 to-transparent"
+            : "sticky top-0 border-b border-white/10 bg-[#0d192b]/95 backdrop-blur-md"
+        )}
+      >
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Left: Railway 3D Brand Mark */}
+          <Link href="/" className="flex shrink-0 items-center gap-3 group">
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.jpg"
+                alt="Railway 3D"
+                className="h-full w-full object-cover transition-transform group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="text-[19px] font-semibold tracking-tight text-white">
+                Railway <span className="text-[#5ba3ff]">3D</span>
               </span>
-              <span className="text-[9px] font-medium tracking-widest text-[#84847c] uppercase">
-                Simulated
+              <span className="text-[10px] font-medium tracking-wide text-white/70">
+                Experience. Explore. Book.
               </span>
             </div>
           </Link>
 
-          {/* Center: Floating Pill Navigation Items */}
-          <nav className="hidden items-center gap-1 rounded-full bg-[#f3f2ed] p-1 md:flex">
+          {/* Center: Clean Pill Navigation */}
+          <nav className="hidden items-center gap-1.5 md:flex">
             {navLinks.map((item) => {
               const active =
                 item.href === "/"
@@ -61,57 +77,38 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-full px-4 py-1.5 text-xs font-medium transition-all",
+                    "inline-flex items-center gap-1 rounded-full px-4 py-2 text-[13px] font-medium transition-all",
                     active
-                      ? "bg-[#14365d] text-white shadow-xs"
-                      : "text-[#5a5a55] hover:bg-white hover:text-[#141413]"
+                      ? "bg-[#2f7cf6] text-white shadow-[0_6px_18px_rgba(47,124,246,0.42)]"
+                      : "text-white/85 hover:bg-white/12 hover:text-white"
                   )}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.hasDropdown && <ChevronDown className="h-3.5 w-3.5 opacity-80" />}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: Onboarding Guide + Admin + Sign in pill */}
-          <div className="flex shrink-0 items-center gap-1.5 pr-0.5">
-            <button
-              type="button"
-              onClick={() => setTourOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-[#5a5a55] transition hover:bg-[#f3f2ed] hover:text-[#141413]"
-              title="Open onboarding guide"
-            >
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Guide</span>
-            </button>
-
+          {/* Right: Admin icon + User Avatar Pill */}
+          <div className="flex items-center gap-2.5">
             <Link
               href="/admin"
-              className="hidden items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-[#5a5a55] transition hover:bg-[#f3f2ed] hover:text-[#141413] sm:inline-flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/80 transition hover:bg-white/20 hover:text-white sm:inline-flex md:hidden"
+              title="Admin Console"
             >
-              <Shield className="h-3.5 w-3.5" />
-              Admin
+              <Shield className="h-4 w-4" />
             </Link>
-
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141413] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#14365d]"
+              title={user ? user.fullName : "Sign in / Passenger Profile"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/50 bg-[#1a2e4a] text-white shadow-md transition hover:border-[#5ba3ff] hover:scale-105"
             >
-              {user ? (
-                <>
-                  <User className="h-3.5 w-3.5" />
-                  <span className="max-w-[96px] truncate">{user.fullName.split(" ")[0]}</span>
-                </>
-              ) : (
-                <>
-                  <Ticket className="h-3.5 w-3.5" />
-                  <span>Sign in</span>
-                </>
-              )}
+              <User className="h-5 w-5" />
             </Link>
           </div>
-        </header>
-      </div>
+        </div>
+      </header>
 
       <OnboardingTour forceOpen={tourOpen} onClose={() => setTourOpen(false)} />
     </>
